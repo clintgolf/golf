@@ -1,0 +1,12 @@
+QUICK DEPLOY
+============
+
+1. Create a public HTTPS folder/subdomain.
+2. Upload index.html and manifest.json into the same directory.
+3. Make sure index.html is the default page.
+4. Open the URL on a phone.
+5. Test Host New Shared Round on phone #1.
+6. Join the 4-digit room from phone #2.
+7. Enter a score and confirm both phones update.
+
+IMPORTANT: Current live sharing is peer-to-peer. The host phone is the master copy and should remain connected. Local history is stored in each browser, not in a permanent cloud database.

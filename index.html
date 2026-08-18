@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Clint, LaNae, Sabo & Billy Golf</title>
+<meta name="theme-color" content="#0d5c2e" />
+<link rel="manifest" href="manifest.json" />
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<style>
+:root{--green:#0d5c2e;--green2:#1b7a3d;--light:#f4f6f4;--card:#fff;--text:#17201a;--muted:#6b746d;--red:#c92a2a;--line:#dfe5e1;--gold:#caa443}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eaf0eb;color:var(--text)}
+.app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--light);box-shadow:0 0 30px rgba(0,0,0,.08)}
+header{background:linear-gradient(180deg,#073b22,#0d5c2e);color:#fff;padding:18px 18px 16px;position:sticky;top:0;z-index:5}
+header h1{font-size:20px;margin:0 0 4px}header p{margin:0;color:#d7eadc;font-size:13px}.online-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#8d9b91;margin-right:6px}.online-dot.live{background:#70d875;box-shadow:0 0 0 3px rgba(112,216,117,.18)}
+.hero{background:linear-gradient(rgba(4,44,25,.25),rgba(4,44,25,.65)),url('https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=1200&q=80') center/cover;height:220px;color:#fff;display:flex;align-items:flex-end;padding:18px}
+.hero h2{font-size:34px;margin:0 0 6px}.hero small{font-size:14px}
+nav{display:flex;position:sticky;bottom:0;background:#052f1d;color:#d7eadc;border-top:1px solid #234;z-index:6}
+nav button{flex:1;padding:12px 3px;border:0;background:transparent;color:inherit;font-size:12px}nav button.active{color:#9bdd6f;font-weight:700}
+main{padding:14px;padding-bottom:88px}.screen{display:none}.screen.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.card h3{margin:0 0 10px;font-size:16px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #edf0ee}.row:last-child{border-bottom:0}
+.player{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;background:#dce7de;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--green)}
+.badge{padding:4px 8px;border-radius:999px;background:#e7f4e8;color:var(--green);font-size:12px;font-weight:700}.score-pos{color:var(--red);font-weight:700}.score-neg{color:var(--green);font-weight:700}
+.btn{border:0;border-radius:12px;padding:12px 14px;background:var(--green);color:#fff;font-weight:700;width:100%;font-size:15px}.btn.secondary{background:#edf4ef;color:var(--green)}.btn.gold{background:#9b7617}.btn.danger{background:#9f2525}.btn:disabled{opacity:.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{text-align:center}.stat strong{font-size:24px;color:var(--green)}.muted{color:var(--muted);font-size:13px}
+.form label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}.form input,.form select{width:100%;padding:12px;border:1px solid #cfd8d2;border-radius:10px;background:#fff;font-size:15px}
+.scoretable{width:100%;border-collapse:collapse;font-size:13px}.scoretable th,.scoretable td{padding:8px 4px;border-bottom:1px solid #e8ece9;text-align:center}.scoretable th:first-child,.scoretable td:first-child{text-align:left}
+.hole-selector{display:flex;gap:6px;overflow-x:auto;padding:6px 0 10px}.hole-selector button{min-width:38px;height:38px;border-radius:10px;border:1px solid #d5ded8;background:#fff}.hole-selector button.active{background:var(--green);color:#fff}
+.stepper{display:flex;align-items:center;gap:8px}.stepper button{width:34px;height:34px;border-radius:50%;border:1px solid #cbd6ce;background:#fff;font-size:20px}.money.plus{color:var(--green);font-weight:700}.money.minus{color:var(--red);font-weight:700}
+.notice{font-size:12px;color:#5e6861;background:#eef3ef;padding:10px;border-radius:10px}.roomcode{font-size:40px;letter-spacing:7px;text-align:center;color:var(--green);font-weight:800;margin:8px 0}.connected{color:var(--green);font-weight:700}.pillbar{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}.pillbar button{border:1px solid #d3dcd6;background:#fff;border-radius:999px;padding:8px 12px;white-space:nowrap}.pillbar button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.locked{opacity:.55}.skinwin{color:#9b7617;font-weight:700}.smallbtn{width:auto;padding:8px 10px;font-size:12px}.twoButtons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.center{text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1>Clint, LaNae, Sabo & Billy</h1><p><span id="onlineDot" class="online-dot"></span><span id="connectionText">Private Golf Crew • Offline</span></p></header>
+<section id="home" class="screen active">
+  <div class="hero"><div><small>NEXT ROUND</small><h2>Bear Lake West</h2><small>Garden City, Utah • 18 holes</small></div></div>
+  <main>
+    <div class="card"><h3>Live Round</h3><div id="roomStatus" class="notice">No shared round connected.</div><div class="twoButtons" style="margin-top:10px"><button class="btn" onclick="showScreen('connect')">Host / Join</button><button class="btn secondary" onclick="showScreen('round')">Score Round</button></div></div>
+    <div class="card"><h3>Live Leaderboard</h3><div id="homeLeaderboard"></div><button class="btn secondary" onclick="showScreen('leaderboard')">View Full Leaderboard</button></div>
+    <div class="grid"><div class="card stat"><div class="muted">Rounds Saved</div><strong id="roundCount">0</strong></div><div class="card stat"><div class="muted">Current Pot</div><strong id="potTotal">$0</strong></div></div>
+  </main>
+</section>
+
+<section id="connect" class="screen"><main>
+ <div class="card"><h3>Shared Live Round</h3><div class="notice">One person hosts the round. Everyone else joins using the 4-digit code. Keep the host app open while the group is scoring.</div></div>
+ <div class="card" id="offlineConnect"><h3>Start a Round</h3><button class="btn" onclick="hostRound()">Host New Shared Round</button><div class="center muted" style="margin:12px">— or —</div><div class="form"><label>4-Digit Room Code</label><input id="joinCode" inputmode="numeric" maxlength="4" placeholder="1234"><label>Who are you?</label><select id="joinPlayer"><option>Clint</option><option>LaNae</option><option>Sabo</option><option>Billy</option></select><button class="btn" style="margin-top:10px" onclick="joinRound()">Join Shared Round</button></div></div>
+ <div class="card" id="liveConnect" style="display:none"><h3>Connected</h3><div class="muted center">ROOM CODE</div><div id="roomCodeDisplay" class="roomcode">----</div><div id="roleDisplay" class="center connected"></div><div class="card" style="margin-top:12px"><h3>Players Online</h3><div id="onlinePlayers"></div></div><button class="btn danger" onclick="leaveSharedRound()">Leave Shared Round</button></div>
+</main></section>
+
+<section id="round" class="screen"><main>
+  <div class="card form" id="roundSetupCard"><h3>Create / Edit Round</h3><label>Course</label><input id="course" value="Bear Lake West"><label>Date</label><input id="date" type="date"><label>Tee Time</label><input id="teeTime" type="time" value="09:00"><label>Game</label><select id="game"><option>Stroke Play</option><option>Skins</option><option>Nassau</option><option>Stableford</option></select><label>Skin Value ($)</label><input id="skinValue" type="number" min="0" step="1" value="5"><button class="btn" style="margin-top:12px" onclick="saveRoundSetup()">Save Round Setup</button></div>
+  <div class="card"><h3>Enter Scores</h3><div id="scoringAs" class="notice"></div><div id="holeSelector" class="hole-selector"></div><div id="scoreInputs"></div><button class="btn" onclick="nextHole()">Save Hole & Continue</button></div>
+</main></section>
+
+<section id="leaderboard" class="screen"><main><div class="card"><h3>Leaderboard</h3><table class="scoretable"><thead><tr><th>Player</th><th>Thru</th><th>Total</th><th>To Par</th></tr></thead><tbody id="leaderboardBody"></tbody></table></div><div class="card"><h3>Skins</h3><div id="skinsRows"></div></div><div class="card"><h3>Game Settings</h3><div class="row"><span>Game</span><span id="lbGame" class="badge"></span></div><div class="row"><span>Course</span><span id="lbCourse">Bear Lake West</span></div></div></main></section>
+
+<section id="money" class="screen"><main><div class="card"><h3>Money & Settlement</h3><div class="form"><label>Current Pot ($)</label><input id="potInput" type="number" value="0" min="0"><button class="btn" style="margin-top:10px" onclick="savePot()">Save Pot</button></div></div><div class="card"><h3>Balances</h3><div id="moneyRows"></div></div><div class="card"><h3>Settle Round</h3><div class="notice">Positive means they are owed money; negative means they owe money.</div><div id="settleInputs" class="form"></div><button class="btn" onclick="saveSettlement()">Save Settlement</button></div></main></section>
+
+<section id="players" class="screen"><main><div class="card"><h3>Players</h3><div id="playerCards"></div></div><div class="card form"><h3>Edit Handicaps</h3><div id="handicapInputs"></div><button class="btn" onclick="saveHandicaps()">Save Handicaps</button></div></main></section>
+
+<section id="history" class="screen"><main><div class="card"><h3>Round History</h3><div id="historyList"></div><button class="btn" onclick="finishRound()">Finish & Save Current Round</button></div><div class="card"><button class="btn secondary" onclick="resetApp()">Reset Local App Data</button></div></main></section>
+
+<nav><button data-screen="home" class="active" onclick="showScreen('home')">Home</button><button data-screen="round" onclick="showScreen('round')">Round</button><button data-screen="leaderboard" onclick="showScreen('leaderboard')">Scores</button><button data-screen="money" onclick="showScreen('money')">Money</button><button data-screen="players" onclick="showScreen('players')">Players</button><button data-screen="history" onclick="showScreen('history')">More</button></nav>
+</div>
+<script>
+const defaultPlayers=[{name:'Clint',hcp:16.8},{name:'LaNae',hcp:20.4},{name:'Sabo',hcp:18.7},{name:'Billy',hcp:21.5}];
+const freshState=()=>({course:'Bear Lake West',date:new Date().toISOString().slice(0,10),teeTime:'09:00',game:'Stroke Play',skinValue:5,hole:1,par:Array(18).fill(4),players:defaultPlayers.map(p=>({...p,scores:Array(18).fill(null)})),pot:0,balances:{Clint:0,LaNae:0,Sabo:0,Billy:0},history:[]});
+let state=JSON.parse(localStorage.getItem('golfCrewStateV2')||'null')||freshState();
+if(!state.skinValue) state.skinValue=5;
+let peer=null, conns=[], hostConn=null, isHost=false, roomCode='', myPlayer=localStorage.getItem('golfCrewPlayer')||'Clint', onlineSet=new Set();
+function persistLocal(){localStorage.setItem('golfCrewStateV2',JSON.stringify(state));renderAll()}
+function broadcast(){if(isHost){conns=conns.filter(c=>c.open);conns.forEach(c=>c.send({type:'state',state}));}}
+function commit(){persistLocal();broadcast()}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));window.scrollTo(0,0);renderAll()}
+function total(p){return p.scores.reduce((a,b)=>a+(b||0),0)}
+function holesPlayed(p){return p.scores.filter(x=>x!==null).length}
+function toPar(p){let v=0; p.scores.forEach((s,i)=>{if(s!==null)v+=s-state.par[i]}); return v}
+function fmt(v){return v>0?`+${v}`:v===0?'E':`${v}`}
+function sharedLive(){return !!(isHost||hostConn)}
+function connectionLabel(){return isHost?`Hosting room ${roomCode}`:hostConn?`Joined room ${roomCode} as ${myPlayer}`:'Private Golf Crew • Offline'}
+function roomPeerId(code){return 'golfcrew-blw-'+code}
+function hostRound(){
+ if(typeof Peer==='undefined'){alert('Live sharing needs an internet connection.');return}
+ roomCode=String(Math.floor(1000+Math.random()*9000)); myPlayer='Clint'; localStorage.setItem('golfCrewPlayer',myPlayer); isHost=true; onlineSet=new Set([myPlayer]);
+ peer=new Peer(roomPeerId(roomCode));
+ peer.on('open',()=>{renderAll(); showScreen('connect')});
+ peer.on('connection',conn=>{conns.push(conn); wireHostConnection(conn)});
+ peer.on('error',err=>{ if(err.type==='unavailable-id'){leaveSharedRound(false);hostRound()} else alert('Live round connection error: '+err.type)});
+ renderAll();
+}
+function wireHostConnection(conn){
+ conn.on('open',()=>{conn.send({type:'state',state});conn.send({type:'presence',players:[...onlineSet]});});
+ conn.on('data',msg=>{
+   if(msg.type==='hello'){conn.playerName=msg.player;onlineSet.add(msg.player);broadcastPresence();conn.send({type:'state',state})}
+   if(msg.type==='score'){applyRemoteScore(msg.player,msg.hole,msg.score)}
+   if(msg.type==='requestState') conn.send({type:'state',state});
+ });
+ conn.on('close',()=>{if(conn.playerName)onlineSet.delete(conn.playerName);broadcastPresence();renderAll()});
+}
+function broadcastPresence(){if(!isHost)return; const p=[...onlineSet]; conns.filter(c=>c.open).forEach(c=>c.send({type:'presence',players:p})); renderAll()}
+function joinRound(){
+ if(typeof Peer==='undefined'){alert('Live sharing needs an internet connection.');return}
+ const code=(joinCode.value||'').trim(); if(!/^\d{4}$/.test(code)){alert('Enter the 4-digit room code.');return}
+ roomCode=code;myPlayer=joinPlayer.value;localStorage.setItem('golfCrewPlayer',myPlayer);isHost=false;onlineSet=new Set([myPlayer]);peer=new Peer();
+ peer.on('open',()=>{hostConn=peer.connect(roomPeerId(roomCode),{reliable:true}); wireClientConnection(hostConn)});
+ peer.on('error',err=>alert('Could not join the round: '+err.type));
+ renderAll();
+}
+function wireClientConnection(conn){
+ conn.on('open',()=>{conn.send({type:'hello',player:myPlayer});renderAll();showScreen('connect')});
+ conn.on('data',msg=>{if(msg.type==='state'){state=msg.state;persistLocal()} if(msg.type==='presence'){onlineSet=new Set(msg.players);renderAll()}});
+ conn.on('close',()=>{hostConn=null;renderAll();alert('Disconnected from the host round.')});
+}
+function leaveSharedRound(showMsg=true){try{conns.forEach(c=>c.close()); if(hostConn)hostConn.close(); if(peer)peer.destroy()}catch(e){} peer=null;conns=[];hostConn=null;isHost=false;roomCode='';onlineSet=new Set();renderAll();if(showMsg)showScreen('connect')}
+function applyRemoteScore(playerName,hole,score){const p=state.players.find(x=>x.name===playerName);if(!p)return;p.scores[hole]=score;commit()}
+function renderConnection(){
+ const live=sharedLive(); onlineDot.classList.toggle('live',live); connectionText.textContent=connectionLabel(); roomStatus.textContent=live?connectionLabel():'No shared round connected.';
+ offlineConnect.style.display=live?'none':'block'; liveConnect.style.display=live?'block':'none';
+ if(live){roomCodeDisplay.textContent=roomCode;roleDisplay.textContent=isHost?'You are hosting the round':`You are scoring as ${myPlayer}`;onlinePlayers.innerHTML=state.players.map(p=>`<div class="row"><span>${p.name}</span><span class="${onlineSet.has(p.name)?'connected':'muted'}">${onlineSet.has(p.name)?'● Online':'Offline'}</span></div>`).join('')}
+}
+function renderHome(){roundCount.textContent=state.history.length;potTotal.textContent='$'+state.pot;let sorted=[...state.players].sort((a,b)=>toPar(a)-toPar(b));homeLeaderboard.innerHTML=sorted.map(p=>`<div class="row"><div class="player"><div class="avatar">${p.name[0]}</div><strong>${p.name}</strong></div><span class="${toPar(p)>0?'score-pos':'score-neg'}">${fmt(toPar(p))} • ${holesPlayed(p)}</span></div>`).join('')}
+function renderRound(){course.value=state.course;date.value=state.date;teeTime.value=state.teeTime;game.value=state.game;skinValue.value=state.skinValue;const guest=hostConn&&!isHost;roundSetupCard.classList.toggle('locked',guest);[course,date,teeTime,game,skinValue].forEach(el=>el.disabled=guest);scoringAs.textContent=sharedLive()?(isHost?'Host mode: you can enter any player score.':`Live mode: enter ${myPlayer}'s score; other players enter their own.`):'Offline mode: scores are saved only on this device.';holeSelector.innerHTML=Array.from({length:18},(_,i)=>`<button class="${state.hole===i+1?'active':''}" onclick="state.hole=${i+1};persistLocal()">${i+1}</button>`).join('');let h=state.hole-1;scoreInputs.innerHTML=state.players.map((p,i)=>{const canEdit=!sharedLive()||isHost||p.name===myPlayer;return `<div class="row ${canEdit?'':'locked'}"><div><strong>${p.name}</strong><div class="muted">Par ${state.par[h]}${canEdit?'':' • entered on their phone'}</div></div><div class="stepper"><button ${canEdit?'':'disabled'} onclick="changeScore(${i},-1)">−</button><strong>${p.scores[h]??state.par[h]}</strong><button ${canEdit?'':'disabled'} onclick="changeScore(${i},1)">+</button></div></div>`}).join('')}
+function changeScore(i,d){let h=state.hole-1,p=state.players[i];if(sharedLive()&&!isHost&&p.name!==myPlayer)return;let cur=p.scores[h]??state.par[h];let score=Math.max(1,cur+d);p.scores[h]=score;if(hostConn&&!isHost){persistLocal();hostConn.send({type:'score',player:p.name,hole:h,score})}else commit()}
+function nextHole(){state.hole=Math.min(18,state.hole+1);persistLocal()}
+function saveRoundSetup(){if(hostConn&&!isHost)return;state.course=course.value||'Bear Lake West';state.date=date.value;state.teeTime=teeTime.value;state.game=game.value;state.skinValue=Number(skinValue.value||0);commit();alert('Round setup saved.')}
+function skinResults(){let wins=Object.fromEntries(state.players.map(p=>[p.name,0])), carry=0, holes=[];for(let h=0;h<18;h++){const entries=state.players.map(p=>({name:p.name,s:p.scores[h]}));if(entries.some(x=>x.s===null))break;const min=Math.min(...entries.map(x=>x.s)),low=entries.filter(x=>x.s===min);carry++;if(low.length===1){wins[low[0].name]+=carry;holes.push({hole:h+1,winner:low[0].name,value:carry*state.skinValue});carry=0}}return {wins,holes,carry}}
+function renderLeaderboard(){lbCourse.textContent=state.course;lbGame.textContent=state.game;let sorted=[...state.players].sort((a,b)=>toPar(a)-toPar(b));leaderboardBody.innerHTML=sorted.map(p=>`<tr><td>${p.name}</td><td>${holesPlayed(p)}</td><td>${total(p)||'-'}</td><td class="${toPar(p)>0?'score-pos':'score-neg'}">${fmt(toPar(p))}</td></tr>`).join('');const sr=skinResults();skinsRows.innerHTML=state.players.map(p=>`<div class="row"><span>${p.name}</span><span class="skinwin">${sr.wins[p.name]} skins • $${sr.wins[p.name]*state.skinValue}</span></div>`).join('')+(sr.carry?`<div class="notice" style="margin-top:8px">${sr.carry} skin${sr.carry===1?'':'s'} currently carrying.</div>`:'')}
+function savePot(){if(hostConn&&!isHost){alert('Only the host can change the shared pot.');return}state.pot=Number(potInput.value||0);commit()}
+function renderMoney(){potInput.value=state.pot;potInput.disabled=!!(hostConn&&!isHost);moneyRows.innerHTML=state.players.map(p=>`<div class="row"><span>${p.name}</span><span class="money ${state.balances[p.name]>=0?'plus':'minus'}">${state.balances[p.name]>=0?'+':''}$${state.balances[p.name]}</span></div>`).join('');settleInputs.innerHTML=state.players.map(p=>`<label>${p.name}</label><input id="bal_${p.name}" type="number" value="${state.balances[p.name]}" ${hostConn&&!isHost?'disabled':''}>`).join('')}
+function saveSettlement(){if(hostConn&&!isHost){alert('Only the host can settle the shared round.');return}state.players.forEach(p=>state.balances[p.name]=Number(document.getElementById('bal_'+p.name).value||0));commit();alert('Settlement saved.')}
+function renderPlayers(){playerCards.innerHTML=state.players.map(p=>`<div class="row"><div class="player"><div class="avatar">${p.name[0]}</div><div><strong>${p.name}</strong><div class="muted">Handicap ${p.hcp}</div></div></div><span class="badge">${holesPlayed(p)} holes</span></div>`).join('');handicapInputs.innerHTML=state.players.map(p=>`<label>${p.name}</label><input id="hcp_${p.name}" type="number" step="0.1" value="${p.hcp}" ${hostConn&&!isHost?'disabled':''}>`).join('')}
+function saveHandicaps(){if(hostConn&&!isHost){alert('Only the host can edit handicaps during a shared round.');return}state.players.forEach(p=>p.hcp=Number(document.getElementById('hcp_'+p.name).value||0));commit();alert('Handicaps saved.')}
+function finishRound(){if(hostConn&&!isHost){alert('Only the host can finish the shared round.');return}let snapshot={course:state.course,date:state.date,game:state.game,results:state.players.map(p=>({name:p.name,total:total(p),toPar:toPar(p)})),skins:skinResults().holes};state.history.unshift(snapshot);state.players.forEach(p=>p.scores=Array(18).fill(null));state.hole=1;commit();alert('Round saved to history.')}
+function renderHistory(){historyList.innerHTML=state.history.length?state.history.map(r=>`<div class="card" style="margin:8px 0"><strong>${r.course}</strong><div class="muted">${r.date} • ${r.game}</div>${r.results.map(x=>`<div class="row"><span>${x.name}</span><span>${x.total} (${fmt(x.toPar)})</span></div>`).join('')}</div>`).join(''):'<div class="muted">No saved rounds yet.</div>'}
+function resetApp(){if(confirm('Erase all saved golf app data on this device?')){localStorage.removeItem('golfCrewStateV2');location.reload()}}
+function renderAll(){renderConnection();renderHome();renderRound();renderLeaderboard();renderMoney();renderPlayers();renderHistory()}
+renderAll();
+</script>
+</body></html>
